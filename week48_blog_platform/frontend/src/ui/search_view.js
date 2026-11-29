@@ -287,8 +287,9 @@ export class SearchView {
       results.length > 0
         ? results
             .map((item) => {
-              const titleHtml = SearchView.highlightTerms(item.title, terms);
-              const snippetSource = item.snippet || item.excerpt || "";
+              const post = item.post || item;
+              const titleHtml = SearchView.highlightTerms(post.title, terms);
+              const snippetSource = item.snippet || post.excerpt || "";
               const snippetHtml = SearchView.highlightTerms(
                 snippetSource,
                 terms
@@ -297,17 +298,17 @@ export class SearchView {
                 typeof item.score === "number" ? item.score.toFixed(2) : "0.00";
               return `
                 <article class="search-result-card" data-result-slug="${esc(
-                  item.slug
+                  post.slug
                 )}">
                   <div class="search-result-header">
                     <h3>
-                      <a href="#post/${esc(item.slug)}">${titleHtml}</a>
+                      <a href="#post/${esc(post.slug)}">${titleHtml}</a>
                     </h3>
                     <span class="bm25-score-badge">BM25 ${scoreVal}</span>
                   </div>
                   <p class="search-result-snippet">${snippetHtml}</p>
                   <div class="post-tags-list">
-                    ${(item.tags || [])
+                    ${(post.tags || [])
                       .map(
                         (t) =>
                           `<span class="tag-badge">${esc(t.name)}</span>`
