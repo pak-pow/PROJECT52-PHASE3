@@ -40,7 +40,7 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 | 45 | PulseSub Mobile-First SaaS | Full Stack | Responsive Design, FSM Subscriptions, Webhooks | 10h | [Completed](./week45_mobile_first_saas) |
 | 46 | [OAuth Provider Service (PulseAuth)](./week46_oauth_provider) | Backend | OAuth 2.0, Security Standards | 9h | [Completed](./week46_oauth_provider) |
 | 47 | [Microservices Architecture (PulseMesh)](./week47_microservices) | Backend + DevOps | Service Discovery, Saga, Circuit Breaker, Gateway | 10h | [Completed](./week47_microservices) |
-| 48 | Full-Featured Blog Platform | Full Stack | SEO, Comments, Tags, Search | 10h | Not Started |
+| 48 | [Full-Featured Blog Platform (PulsePress)](./week48_blog_platform) | Full Stack | SEO, Comments, Tags, Search | 10h | [Completed](./week48_blog_platform) |
 | 49 | Real-time Stock Trading Dashboard | Full Stack | WebSockets, Live Data, Charts | 10h | Not Started |
 | 50 | Automated Testing Suite | DevOps | Unit/Integration/E2E Tests | 8h | Not Started |
 | 51 | Production E-commerce v2 | Full Stack | Inventory, Orders, Admin Panel | 12h | Not Started |
@@ -271,6 +271,25 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 - High-performance concurrency benchmarked across 50 simultaneous worker threads (500 requests, 100% success rate, 0 lockouts, 1411.63 req/s)
 - Security and chaos test suite validating node failover, stock concurrency safety, circuit breaker isolation, DLQ replay, and DDoS rate limiting
 - 5/5 quality gates passing with 109 automated tests and 95.18% branch coverage across unit, integration, and E2E chaos/concurrency suites
+
+---
+
+### Week 48: PulsePress Full-Featured Technical Blog Platform
+**Goal:** Build a production-grade full-stack technical blogging platform with custom BM25 full-text search, automated SEO metadata/feeds, and moderated community discussions
+
+**Learning Objectives:**
+- Markdown-to-HTML rendering with Pygments syntax highlighting, heading anchors, TOC extraction, and reading-time estimation
+- Custom BM25 full-text search engine with Porter stemming, inverted index in SQLite WAL, and multi-field relevance weighting
+- Automated SEO generation: canonical URLs, Open Graph, Twitter Cards, Schema.org `BlogPosting` JSON-LD, XML Sitemap, RSS 2.0 / Atom feeds, and `robots.txt`
+- Collision-safe tag taxonomy with weighted tag clouds and Jaccard similarity related-post discovery
+- Threaded comment system with HTML XSS escaping, Gravatar avatars, SHA-256 IP rate limiting, and moderation state machine
+- HS256 JWT authentication with role-based access control (`admin`, `author`) and zero-build ES6 SPA frontend
+
+**Key Features:**
+- Complete editorial and reader workflows: typography-focused reader with sticky TOC scroll spy, featured hero feed, infinite scroll, and split-pane Markdown editor
+- Debounced BM25 autocomplete with keyboard navigation, highlighted snippets, and tag facet filters
+- High-concurrency SQLite WAL persistence verified under 25 parallel BM25 search queries and rapid CRUD index sync tests
+- 5/5 quality gates passing with 72 automated tests and 94% statement coverage across unit, integration, and E2E suites
 
 ---
 
