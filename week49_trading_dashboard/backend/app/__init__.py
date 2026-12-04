@@ -7,7 +7,15 @@ from flask import Flask, Response
 
 from app.config.settings import Config
 from app.db.schema import init_db
-from app.routes import health_bp, static_bp
+from app.routes import (
+    auth_bp,
+    health_bp,
+    market_bp,
+    order_bp,
+    portfolio_bp,
+    static_bp,
+    watchlist_bp,
+)
 from app.ws.stream_gateway import StreamGateway
 
 
@@ -29,6 +37,11 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
 
     app.register_blueprint(health_bp)
     app.register_blueprint(static_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(market_bp)
+    app.register_blueprint(order_bp)
+    app.register_blueprint(portfolio_bp)
+    app.register_blueprint(watchlist_bp)
     StreamGateway.init_app(app)
 
     @app.after_request
