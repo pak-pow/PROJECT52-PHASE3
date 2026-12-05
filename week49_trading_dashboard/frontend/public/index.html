@@ -4,16 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseTrade - Real-Time Stock Trading Terminal</title>
+  <link rel="stylesheet" href="/src/assets/base.css">
 </head>
 <body class="theme-dark">
-  <div id="app">
-    <header>
-      <h1>PulseTrade Terminal</h1>
-      <p>Real-Time Market Data, Limit Order Book, and Portfolio Workbench</p>
+  <div id="app" class="terminal-shell">
+    <header class="terminal-header">
+      <div class="brand-group">
+        <span class="brand-tag">[PT]</span>
+        <span>PulseTrade</span>
+      </div>
+
+      <div class="header-metrics">
+        <div class="metric-pill">
+          <span class="metric-label">Total Equity</span>
+          <span class="metric-value" id="hdrTotalEquity">$0.00</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Available Cash</span>
+          <span class="metric-value" id="hdrAvailCash">$0.00</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Unrealized P&L</span>
+          <span class="metric-value" id="hdrUnrealizedPnl">$0.00</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="stepTickBtn">Simulate Tick</button>
+        <button type="button" class="btn" id="themeToggleBtn">Theme</button>
+        <button type="button" class="btn btn-primary" id="authModalBtn">Sign In</button>
+      </div>
     </header>
-    <main id="terminalRoot">
-      <p>Initializing trading terminal...</p>
+
+    <div id="watchlistStrip" class="watchlist-strip"></div>
+
+    <main class="terminal-grid">
+      <div class="left-column">
+        <section id="chartPanel" class="panel-card"></section>
+        <section id="blotterPanel" class="panel-card"></section>
+      </div>
+      <aside id="orderBookPanel" class="panel-card"></aside>
+      <aside id="orderTicketPanel" class="panel-card"></aside>
     </main>
   </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="panel-header">
+        <span class="panel-title" id="authModalTitle">Trader Sign In</span>
+        <button type="button" class="btn btn-xs" id="closeAuthModalBtn">Close</button>
+      </div>
+      <form id="authForm" class="ticket-form">
+        <div class="form-group" id="authEmailGroup" style="display:none">
+          <label for="authEmailInput">Email</label>
+          <input type="email" id="authEmailInput" name="email" placeholder="trader@pulsetrade.io" />
+        </div>
+        <div class="form-group">
+          <label for="authUserInput">Username</label>
+          <input type="text" id="authUserInput" name="username" required placeholder="trader" />
+        </div>
+        <div class="form-group">
+          <label for="authPassInput">Password</label>
+          <input type="password" id="authPassInput" name="password" required placeholder="TraderPassword123!" />
+        </div>
+        <div id="authFeedback" class="feedback-msg"></div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign In</button>
+        <button type="button" class="btn" id="toggleAuthModeBtn">Switch to Register</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/src/ui/app_shell.js"></script>
 </body>
 </html>
