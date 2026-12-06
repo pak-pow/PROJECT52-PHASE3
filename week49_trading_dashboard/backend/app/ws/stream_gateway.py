@@ -1,6 +1,7 @@
 """Socket.IO WebSocket streaming gateway for real-time market and portfolio feeds."""
 
 from contextlib import closing
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
@@ -79,10 +80,21 @@ class StreamGateway:
         return sio
 
     @staticmethod
+    def _json_safe(value: Any) -> Any:
+        """Recursively convert datetime values to ISO strings for Socket.IO JSON."""
+        if isinstance(value, (datetime, date)):
+            return value.isoformat()
+        if isinstance(value, dict):
+            return {k: StreamGateway._json_safe(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [StreamGateway._json_safe(v) for v in value]
+        return value
+
+    @staticmethod
     def emit_ticker(tick: Dict[str, Any], sio: SocketIO = socketio) -> None:
         """Broadcast a ticker update to subscribers of ticker:<symbol>."""
         room = f"ticker:{tick['symbol'].upper()}"
-        sio.emit("ticker_update", tick, to=room)
+        sio.emit("ticker_update", StreamGateway._json_safe(tick), to=room)
 
     @staticmethod
     def emit_orderbook(
@@ -90,13 +102,13 @@ class StreamGateway:
     ) -> None:
         """Broadcast an L2 orderbook snapshot to orderbook:<symbol>."""
         room = f"orderbook:{symbol.strip().upper()}"
-        sio.emit("orderbook_update", snapshot, to=room)
+        sio.emit("orderbook_update", StreamGateway._json_safe(snapshot), to=room)
 
     @staticmethod
     def emit_trade(trade: Dict[str, Any], sio: SocketIO = socketio) -> None:
         """Broadcast an executed trade print to trades:<symbol>."""
         room = f"trades:{trade['symbol'].upper()}"
-        sio.emit("trade_executed", trade, to=room)
+        sio.emit("trade_executed", StreamGateway._json_safe(trade), to=room)
 
     @staticmethod
     def emit_portfolio_update(
@@ -104,7 +116,7 @@ class StreamGateway:
     ) -> None:
         """Broadcast portfolio valuation update to portfolio:<user_id>."""
         room = f"portfolio:{user_id}"
-        sio.emit("portfolio_update", summary, to=room)
+        sio.emit("portfolio_update", StreamGateway._json_safe(summary), to=room)
 
     @staticmethod
     def broadcast_market_tick(
