@@ -41,7 +41,7 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 | 46 | [OAuth Provider Service (PulseAuth)](./week46_oauth_provider) | Backend | OAuth 2.0, Security Standards | 9h | [Completed](./week46_oauth_provider) |
 | 47 | [Microservices Architecture (PulseMesh)](./week47_microservices) | Backend + DevOps | Service Discovery, Saga, Circuit Breaker, Gateway | 10h | [Completed](./week47_microservices) |
 | 48 | [Full-Featured Blog Platform (PulsePress)](./week48_blog_platform) | Full Stack | SEO, Comments, Tags, Search | 10h | [Completed](./week48_blog_platform) |
-| 49 | Real-time Stock Trading Dashboard | Full Stack | WebSockets, Live Data, Charts | 10h | Not Started |
+| 49 | [Real-time Stock Trading Dashboard (PulseTrade)](./week49_trading_dashboard) | Full Stack | WebSockets, Live Data, Charts | 10h | [Completed](./week49_trading_dashboard) |
 | 50 | Automated Testing Suite | DevOps | Unit/Integration/E2E Tests | 8h | Not Started |
 | 51 | Production E-commerce v2 | Full Stack | Inventory, Orders, Admin Panel | 12h | Not Started |
 | 52 | Personal SaaS Product Launch | Full Stack + DevOps | Everything Combined, Deployment | 15h | Not Started |
@@ -290,6 +290,25 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 - Debounced BM25 autocomplete with keyboard navigation, highlighted snippets, and tag facet filters
 - High-concurrency SQLite WAL persistence verified under 25 parallel BM25 search queries and rapid CRUD index sync tests
 - 5/5 quality gates passing with 72 automated tests and 94% statement coverage across unit, integration, and E2E suites
+
+---
+
+### Week 49: PulseTrade Real-Time Stock Trading Dashboard
+**Goal:** Build a production-grade real-time stock trading terminal with WebSocket market data streaming, price-time priority order matching, HTML5 Canvas charting, and atomic portfolio settlement
+
+**Learning Objectives:**
+- Geometric Brownian Motion (GBM) tick simulation and multi-timeframe OHLCV candle aggregation (`1m`, `5m`, `15m`, `1h`, `1d`)
+- Pure-Python technical indicator computation (`SMA`, `EMA`, `RSI`, `MACD`, `Bollinger Bands`, `VWAP`)
+- Price-time priority limit order book (`OrderBook`) and `MatchingEngine` supporting `MARKET`, `LIMIT`, `STOP`, and `STOP_LIMIT` orders
+- Atomic cash/share reservation, weighted-average cost basis, and realized/unrealized P&L settlement in SQLite WAL
+- Flask-SocketIO room-based pub/sub channels (`ticker`, `orderbook`, `trades`, `portfolio`) and JWT-secured REST APIs
+- Zero-build ES6 + HTML5 Canvas candlestick terminal UI with L2 depth ladder, order ticket, and portfolio blotter
+
+**Key Features:**
+- Interactive HTML5 Canvas candlestick + volume chart with crosshair OHLCV readout and toggleable indicator overlays
+- Real-time Level-2 order book depth ladder with cumulative volume bars and click-to-fill limit pricing
+- Verified under 30 parallel market/orderbook queries and live Socket.IO event broadcasts
+- 5/5 quality gates passing with 38 automated tests and 94% statement coverage
 
 ---
 
