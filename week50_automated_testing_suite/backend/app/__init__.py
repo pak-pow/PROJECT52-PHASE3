@@ -7,7 +7,7 @@ from flask import Flask, Response
 
 from app.config.settings import Config
 from app.db.schema import init_db
-from app.routes import health_bp, static_bp
+from app.routes import health_bp, quality_bp, run_bp, static_bp
 
 
 def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
@@ -26,6 +26,8 @@ def create_app(test_config: Optional[Dict[str, Any]] = None) -> Flask:
 
     app.register_blueprint(health_bp)
     app.register_blueprint(static_bp)
+    app.register_blueprint(run_bp)
+    app.register_blueprint(quality_bp)
 
     @app.after_request
     def apply_security_headers(response: Response) -> Response:
