@@ -4,16 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseTest - Automated Testing & Quality Telemetry</title>
+  <link rel="stylesheet" href="/src/assets/base.css">
 </head>
 <body class="theme-dark">
-  <div id="app">
-    <header>
-      <h1>PulseTest Workbench</h1>
-      <p>Multi-Tier Automated Test Pyramid, AST Mutation & Coverage Telemetry</p>
+  <div id="app" class="workbench-shell">
+    <header class="workbench-header">
+      <div class="brand">
+        <span class="brand-code">[PT-QA]</span>
+        <span>PulseTest Telemetry Workbench</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn" id="refreshAllBtn">Refresh</button>
+        <button type="button" class="btn" id="themeToggleBtn">Theme</button>
+      </div>
     </header>
-    <main id="workbenchRoot">
-      <p>Initializing telemetry dashboard...</p>
+
+    <main class="workbench-main">
+      <section id="gateBanner" class="gate-banner"></section>
+      <div class="dashboard-grid">
+        <section id="runOverviewPanel" class="panel-card"></section>
+        <section id="coveragePanel" class="panel-card"></section>
+        <section id="mutationPanel" class="panel-card"></section>
+        <section id="flakyPanel" class="panel-card"></section>
+      </div>
     </main>
   </div>
+
+  <script type="module" src="/src/ui/app_shell.js"></script>
 </body>
 </html>
