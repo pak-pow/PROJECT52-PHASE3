@@ -24,15 +24,38 @@ def _default_sut_suite(mod: types.ModuleType) -> None:
     zero_acc = svc.create_account("zero", initial_balance=0.0)
     _check(zero_acc.balance == 0.0, "zero balance mismatch")
     _check(zero_acc.frozen is False, "frozen default mismatch")
+    for bad_args in [("  ", 0.0), ("neg", -1.0)]:
+        try:
+            svc.create_account(bad_args[0], initial_balance=bad_args[1])
+            raise AssertionError("Expected ValueError for invalid account")
+        except ValueError:
+            pass
     acc = svc.create_account("m1", initial_balance=500.0)
     _check(svc.deposit("m1", 50.0) == 550.0, "deposit mismatch")
+    acc.frozen = True
+    try:
+        svc.deposit("m1", 10.0)
+        raise AssertionError("Expected PermissionError for frozen account")
+    except PermissionError:
+        pass
+    acc.frozen = False
     try:
         svc.deposit("m1", 0.0)
         raise AssertionError("Expected ValueError for zero deposit")
     except ValueError:
         pass
     svc.add_sku("EMPTY", unit_price=10.0, stock=0)
+    try:
+        svc.add_sku("BADP", unit_price=0.0, stock=1)
+        raise AssertionError("Expected ValueError for zero price")
+    except ValueError:
+        pass
     svc.add_sku("SKU", unit_price=10.0, stock=20)
+    try:
+        svc.calculate_order_total(0.0, 1)
+        raise AssertionError("Expected ValueError for zero unit_price")
+    except ValueError:
+        pass
     no_disc = svc.calculate_order_total(10.0, 9)
     _check(no_disc["discount"] == 0.0, "unexpected discount")
     with_disc = svc.calculate_order_total(10.0, 10)
