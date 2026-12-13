@@ -42,7 +42,7 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 | 47 | [Microservices Architecture (PulseMesh)](./week47_microservices) | Backend + DevOps | Service Discovery, Saga, Circuit Breaker, Gateway | 10h | [Completed](./week47_microservices) |
 | 48 | [Full-Featured Blog Platform (PulsePress)](./week48_blog_platform) | Full Stack | SEO, Comments, Tags, Search | 10h | [Completed](./week48_blog_platform) |
 | 49 | [Real-time Stock Trading Dashboard (PulseTrade)](./week49_trading_dashboard) | Full Stack | WebSockets, Live Data, Charts | 10h | [Completed](./week49_trading_dashboard) |
-| 50 | Automated Testing Suite | DevOps | Unit/Integration/E2E Tests | 8h | Not Started |
+| 50 | [Automated Testing Suite (PulseTest)](./week50_automated_testing_suite) | DevOps | Unit/Integration/E2E Tests | 8h | [Completed](./week50_automated_testing_suite) |
 | 51 | Production E-commerce v2 | Full Stack | Inventory, Orders, Admin Panel | 12h | Not Started |
 | 52 | Personal SaaS Product Launch | Full Stack + DevOps | Everything Combined, Deployment | 15h | Not Started |
 
@@ -309,6 +309,23 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 - Real-time Level-2 order book depth ladder with cumulative volume bars and click-to-fill limit pricing
 - Verified under 30 parallel market/orderbook queries and live Socket.IO event broadcasts
 - 5/5 quality gates passing with 38 automated tests and 94% statement coverage
+
+---
+
+### Week 50: PulseTest Automated Testing Suite & Quality Telemetry
+**Goal:** Build a production-grade automated testing orchestrator, AST mutation testing engine, regression/flaky detector, and interactive telemetry workbench
+
+**Learning Objectives:**
+- Multi-tier automated test pyramid (Unit, Integration, Contract, Property-Based Fuzzing, and E2E/Concurrency)
+- Pure-Python AST-based single-site mutation testing (`BinOp`, `Compare`, `BoolConstant`) with `killed` vs `survived` scoring
+- Programmatic `pytest` execution with JUnit XML and `pytest-cov` JSON telemetry parsing into SQLite WAL
+- Run-over-run regression detection, alternating-state flaky test scoring, and configurable CI/CD quality gate evaluation
+- GitHub Actions CI workflow enforcing `isort`, `black`, `flake8`, `bandit`, and `pytest --cov-fail-under=90`
+
+**Key Features:**
+- Zero-build ES6 telemetry workbench with run history, module coverage bars, mutation diff table, and quality gate banner
+- Verified under 25 parallel telemetry queries across 8 threads and full end-to-end gate evaluation
+- 5/5 quality gates passing with 27 automated tests and 95% statement coverage
 
 ---
 
