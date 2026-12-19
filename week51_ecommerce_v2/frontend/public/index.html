@@ -4,16 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseCart v2 - Production E-Commerce Platform</title>
+  <link rel="stylesheet" href="/src/styles/base.css">
 </head>
 <body class="theme-dark">
-  <div id="app">
-    <header>
-      <h1>PulseCart v2</h1>
-      <p>Atomic Inventory, Order Fulfillment FSM, and Admin Workbench</p>
-    </header>
-    <main id="storeRoot">
-      <p>Loading storefront...</p>
-    </main>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">PulseCart v2</span>
+      <span class="brand-sub">Atomic Inventory and Order Fulfillment Workbench</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Primary navigation">
+      <button class="nav-btn active" data-tab="storefront">Storefront</button>
+      <button class="nav-btn" data-tab="cart">Cart <span id="cartCountBadge">(0)</span></button>
+      <button class="nav-btn" data-tab="orders">Orders</button>
+      <button class="nav-btn" data-tab="admin" id="adminTabBtn">Admin Panel</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn btn-sm" id="themeToggleBtn" type="button">Light Mode</button>
+      <span id="userStatusLabel" class="brand-sub">Guest</span>
+      <button class="btn btn-sm btn-primary" id="authActionBtn" type="button">Sign In</button>
+    </div>
+  </header>
+
+  <main class="container" id="viewRoot">
+    <p>Loading storefront...</p>
+  </main>
+
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true">
+    <div class="card modal-card stack">
+      <div class="row">
+        <h2 id="authModalTitle" style="margin: 0;">Sign In</h2>
+        <button class="btn btn-sm" id="closeAuthModalBtn" type="button">Close</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm" id="switchLoginBtn" type="button">Login</button>
+        <button class="btn btn-sm" id="switchRegisterBtn" type="button">Register</button>
+        <button class="btn btn-sm" id="demoCustomerBtn" type="button">Demo Customer</button>
+        <button class="btn btn-sm" id="demoAdminBtn" type="button">Demo Admin</button>
+      </div>
+      <form id="authForm" class="stack">
+        <input class="input" id="authUsername" type="text" placeholder="Username or Email" required>
+        <input class="input hidden" id="authEmail" type="email" placeholder="Email Address">
+        <input class="input" id="authPassword" type="password" placeholder="Password" required>
+        <button class="btn btn-primary" type="submit" id="authSubmitBtn">Sign In</button>
+      </form>
+    </div>
   </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script type="module" src="/src/app_shell.js"></script>
 </body>
 </html>
