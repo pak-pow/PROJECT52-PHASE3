@@ -43,7 +43,7 @@ Phase 3 is where developers become production-ready. This phase covers DevOps pr
 | 48 | [Full-Featured Blog Platform (PulsePress)](./week48_blog_platform) | Full Stack | SEO, Comments, Tags, Search | 10h | [Completed](./week48_blog_platform) |
 | 49 | [Real-time Stock Trading Dashboard (PulseTrade)](./week49_trading_dashboard) | Full Stack | WebSockets, Live Data, Charts | 10h | [Completed](./week49_trading_dashboard) |
 | 50 | [Automated Testing Suite (PulseTest)](./week50_automated_testing_suite) | DevOps | Unit/Integration/E2E Tests | 8h | [Completed](./week50_automated_testing_suite) |
-| 51 | Production E-commerce v2 | Full Stack | Inventory, Orders, Admin Panel | 12h | Not Started |
+| 51 | [Production E-commerce v2 (PulseCart v2)](./week51_ecommerce_v2) | Full Stack | Inventory, Orders, Admin Panel | 12h | [Completed](./week51_ecommerce_v2) |
 | 52 | Personal SaaS Product Launch | Full Stack + DevOps | Everything Combined, Deployment | 15h | Not Started |
 
 **Total Estimated Time:** 152 hours over 16 weeks (~9.5 hours/week)
