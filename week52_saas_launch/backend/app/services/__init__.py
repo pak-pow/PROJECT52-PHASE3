@@ -15,6 +15,7 @@ from app.services.billing_service import (
 )
 from app.services.email_service import EmailService
 from app.services.invoice_service import INVOICE_TRANSITIONS, InvoiceService
+from app.services.monitoring import RequestMetrics, register_monitoring
 
 __all__ = [
     "AnalyticsService",
@@ -26,7 +27,9 @@ __all__ = [
     "INVOICE_TRANSITIONS",
     "InvoiceService",
     "QuotaExceededError",
+    "RequestMetrics",
     "create_access_token",
     "decode_access_token",
+    "register_monitoring",
     "require_auth",
 ]
