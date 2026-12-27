@@ -1,0 +1,15 @@
+services:
+  pulseflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env.example
+    volumes:
+      - pulseflow_data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  pulseflow_data:
