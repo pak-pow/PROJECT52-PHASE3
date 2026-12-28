@@ -287,26 +287,17 @@ class PipelineRunner:
         print("#" * 65)
 
         overall_success = True
-
-        if self.target_stage in ["all", "lint"]:
-            if not self.stage_lint():
-                overall_success = False
-
-        if overall_success and self.target_stage in ["all", "security"]:
-            if not self.stage_security():
-                overall_success = False
-
-        if overall_success and self.target_stage in ["all", "test"]:
-            if not self.stage_test():
-                overall_success = False
-
-        if overall_success and self.target_stage in ["all", "build"]:
-            if not self.stage_build():
-                overall_success = False
-
-        if overall_success and self.target_stage in ["all", "deploy"]:
-            if not self.stage_deploy():
-                overall_success = False
+        stages = [
+            ("lint", self.stage_lint),
+            ("security", self.stage_security),
+            ("test", self.stage_test),
+            ("build", self.stage_build),
+            ("deploy", self.stage_deploy),
+        ]
+        for stage_name, stage_fn in stages:
+            if overall_success and self.target_stage in ("all", stage_name):
+                if not stage_fn():
+                    overall_success = False
 
         total_duration = round(time.time() - self.start_time, 2)
         self.update_badges(overall_success)
