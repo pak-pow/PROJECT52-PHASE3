@@ -13,6 +13,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 # Ensure UTF-8 output on Windows consoles if supported
@@ -25,13 +26,16 @@ if hasattr(sys.stdout, "reconfigure"):
 
 def make_request(url, timeout=5):
     """Execute HTTP GET request using urllib standard library (zero external deps)."""
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme: {parsed.scheme!r}")
     req = urllib.request.Request(
         url,
         headers={"User-Agent": "CI-CD-Smoke-Tester/1.0", "Accept": "application/json"},
     )
     start = time.time()
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
+        with urllib.request.urlopen(req, timeout=timeout) as response:  # nosec B310
             duration_ms = round((time.time() - start) * 1000, 2)
             body = response.read().decode("utf-8")
             status_code = response.status
@@ -50,6 +54,28 @@ def make_request(url, timeout=5):
         return e.code, data, duration_ms
 
 
+def _probe_health_with_retries(health_url, max_retries, retry_delay):
+    """Poll the health endpoint until healthy or retries are exhausted."""
+    print(f">> Probing Health Endpoint: {health_url}")
+    for attempt in range(1, max_retries + 1):
+        try:
+            status, data, latency = make_request(health_url)
+            if status == 200 and data and data.get("status") == "healthy":
+                print(
+                    f"   [OK] Server responded in {latency}ms "
+                    f"(Attempt {attempt}/{max_retries})"
+                )
+                return True, data, latency
+            print(f"   [WARN] Unexpected response ({status}): {data}. Retrying...")
+        except (urllib.error.URLError, ConnectionError, OSError) as e:
+            print(f"   [WAIT] Connection attempt {attempt}/{max_retries} failed: {e}")
+
+        if attempt < max_retries:
+            time.sleep(retry_delay)
+
+    return False, None, 0
+
+
 def run_smoke_tests(base_url, max_retries=5, retry_delay=2):
     print("\n" + "=" * 65)
     print(f"  POST-DEPLOYMENT SMOKE TEST PROBE: {base_url}")
@@ -60,30 +86,9 @@ def run_smoke_tests(base_url, max_retries=5, retry_delay=2):
     version_url = f"{base_url}/api/v1/version"
 
     # Step 1: Health Probe with Retries (Waiting for server readiness)
-    print(f">> Probing Health Endpoint: {health_url}")
-    connected = False
-    health_data = None
-    latency = 0
-
-    for attempt in range(1, max_retries + 1):
-        try:
-            status, data, latency = make_request(health_url)
-            if status == 200 and data and data.get("status") == "healthy":
-                connected = True
-                health_data = data
-                print(
-                    f"   [OK] Server responded in {latency}ms "
-                    f"(Attempt {attempt}/{max_retries})"
-                )
-                break
-            else:
-                print(f"   [WARN] Unexpected response ({status}): {data}. Retrying...")
-        except (urllib.error.URLError, ConnectionError, OSError) as e:
-            print(f"   [WAIT] Connection attempt {attempt}/{max_retries} failed: {e}")
-
-        if attempt < max_retries:
-            time.sleep(retry_delay)
-
+    connected, health_data, latency = _probe_health_with_retries(
+        health_url, max_retries, retry_delay
+    )
     if not connected:
         print("\n[FAILED] Smoke test FAILED: Server is unreachable or unhealthy.")
         return False
