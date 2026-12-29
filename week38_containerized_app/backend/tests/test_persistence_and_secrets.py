@@ -57,9 +57,11 @@ def test_get_secret_from_docker_secrets_dir(monkeypatch):
     monkeypatch.delenv("DB_PASS_FILE", raising=False)
     monkeypatch.delenv("DB_PASS", raising=False)
 
-    with patch("app.config.settings.Path.exists") as mock_exists, patch(
-        "app.config.settings.Path.is_file"
-    ) as mock_is_file, patch("app.config.settings.Path.read_text") as mock_read_text:
+    with (
+        patch("app.config.settings.Path.exists") as mock_exists,
+        patch("app.config.settings.Path.is_file") as mock_is_file,
+        patch("app.config.settings.Path.read_text") as mock_read_text,
+    ):
         mock_exists.return_value = True
         mock_is_file.return_value = True
         mock_read_text.return_value = "docker-vault-secret\n"
