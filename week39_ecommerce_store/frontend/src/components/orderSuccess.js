@@ -4,7 +4,9 @@ import { escapeHtml, formatCurrency, getIcon } from "../utils/helpers.js";
  * Order Confirmation & Success View Component.
  */
 export function initOrderSuccess({ onDone }) {
-  const mount = document.getElementById("modal-mount");
+  const mount =
+    document.getElementById("order-modal-mount") ||
+    document.getElementById("modal-mount");
   if (!mount) return null;
 
   function show(order) {
@@ -122,6 +124,7 @@ export function initOrderSuccess({ onDone }) {
     `;
 
     mount.innerHTML = modalMarkup;
+    document.body.classList.add("modal-open");
 
     const overlay = document.getElementById("order-success-overlay");
     const closeBtn = document.getElementById("order-modal-close-btn");
@@ -130,6 +133,7 @@ export function initOrderSuccess({ onDone }) {
 
     function close() {
       overlay.classList.remove("open");
+      document.body.classList.remove("modal-open");
       mount.innerHTML = "";
       if (typeof onDone === "function") {
         onDone();
