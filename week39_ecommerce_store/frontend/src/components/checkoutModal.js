@@ -49,7 +49,7 @@ export function initCheckoutModal({ onSubmitCheckout }) {
                   <span class="scenario-card-num">Visa ...4242</span>
                 </label>
                 <label class="simulation-option-label" id="label-scenario-decline">
-                  <input type="radio" name="payment_scenario" value="decline">
+                  <input type="radio" name="payment_scenario" value="card_declined">
                   <span class="scenario-name">Decline</span>
                   <span class="scenario-card-num">Visa ...0002</span>
                 </label>
