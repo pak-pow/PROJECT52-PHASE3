@@ -18,6 +18,7 @@ def graphql_endpoint():
     data = request.get_json(silent=True) or {}
     query_str = data.get("query")
     variables = data.get("variables")
+    operation_name = data.get("operationName")
 
     if not query_str:
         return (
@@ -64,7 +65,12 @@ def graphql_endpoint():
         "current_user": current_user,
     }
 
-    result = execute_query(query_str, variables=variables, context_value=context)
+    result = execute_query(
+        query_str,
+        variables=variables,
+        context_value=context,
+        operation_name=operation_name,
+    )
 
     duration_ms = round((time.perf_counter() - start_time) * 1000, 2)
     response_payload = {}
