@@ -32,10 +32,13 @@ def get_sdl():
     return print_schema(schema.graphql_schema)
 
 
-def execute_query(query_string, variables=None, context_value=None):
+def execute_query(
+    query_string, variables=None, context_value=None, operation_name=None
+):
     """Executes a GraphQL query against the schema and returns the result."""
     return schema.execute(
         query_string,
         variables=variables,
         context_value=context_value,
+        operation_name=operation_name,
     )
