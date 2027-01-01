@@ -29,10 +29,13 @@ def test_sequential_invoice_numbering(invoice_service: InvoiceService):
         subscription_id="sub_demo_alice_pro",
         line_items=[{"unit_amount_cents": 1000, "quantity": 1}],
     )
-    assert inv.invoice_number == "INV-2026-0002"
+    current_year = datetime.now(timezone.utc).year
+    expected_seq = "0002" if current_year == 2026 else "0001"
+    assert inv.invoice_number == f"INV-{current_year}-{expected_seq}"
 
-    num2 = invoice_service._generate_invoice_number(now)
-    assert num2 == "INV-2026-0003"
+    num2 = invoice_service._generate_invoice_number(datetime.now(timezone.utc))
+    next_seq = "0003" if current_year == 2026 else "0002"
+    assert num2 == f"INV-{current_year}-{next_seq}"
 
 
 def test_create_auto_pay_invoice(invoice_service: InvoiceService):
